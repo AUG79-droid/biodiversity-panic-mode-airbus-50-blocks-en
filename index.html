@@ -240,5 +240,6 @@ function finish(){clearInterval(state.timer);localStorage.removeItem("scrMission
 
 $("confirmBtn").onclick=()=>resolve(state.selected);$("nextBtn").onclick=next;$("triageBtn").onclick=triage;$("pauseBtn").onclick=()=>pause(true);$("resumePauseBtn").onclick=()=>pause(false);$("homeBtn").onclick=exitMission;$("replayBtn").onclick=()=>start(state.mode);$("resultsHomeBtn").onclick=()=>show($("homeScreen"));document.addEventListener("keydown",e=>{if(!$("gameScreen").classList.contains("active"))return;if(e.key>="1"&&e.key<="4")select(Number(e.key)-1);if(e.key==="Enter"){if($("pauseOverlay").classList.contains("show"))pause(false);else if(state.answered)next();else if(state.selected!==null)resolve(state.selected)}if(e.key.toLowerCase()==="p")pause(!state.paused)});window.addEventListener("beforeunload",save);buildModes();loadSaved();updateHud();
 </script>
+<script src="./learning-evidence.js" defer></script>
 </body>
 </html>
